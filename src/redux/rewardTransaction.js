@@ -27,7 +27,7 @@ export const fetchTransactions = createAsyncThunk(
       }
       
       // Extract the data from the response
-      const { transactions, pagination, totalPages, currentPage } = response.data;
+      const { transactions, pagination, totalpages, currentPage } = response.data;
       
       // Check if transactions exist in response
       if (!Array.isArray(transactions)) {
@@ -38,13 +38,13 @@ export const fetchTransactions = createAsyncThunk(
       // If pagination object exists in response, use it
       let paginationData = pagination;
       
-      // If pagination doesn't exist but we have totalPages and currentPage
-      if (!paginationData && totalPages !== undefined) {
+      // If pagination doesn't exist but we have totalpages and currentPage
+      if (!paginationData && totalpages !== undefined) {
         paginationData = {
-          total: transactions.length * totalPages, // Estimate
+          total: transactions.length * totalpages, // Estimate
           per_page: limit,
           current_page: currentPage || parseInt(page),
-          last_page: totalPages,
+          last_page: totalpages,
           from: ((currentPage || parseInt(page)) - 1) * limit + 1,
           to: ((currentPage || parseInt(page)) - 1) * limit + transactions.length
         };
@@ -100,16 +100,16 @@ export const fetchUserTransactions = createAsyncThunk(
       console.log("User transactions response:", response.data);
       
       // Handle the same way as fetchTransactions
-      const { transactions, pagination, totalPages, currentPage } = response.data;
+      const { transactions, pagination, totalpages, currentPage } = response.data;
       
       let paginationData = pagination;
       
-      if (!paginationData && totalPages !== undefined) {
+      if (!paginationData && totalpages !== undefined) {
         paginationData = {
-          total: transactions.length * totalPages,
+          total: transactions.length * totalpages,
           per_page: limit,
           current_page: currentPage || parseInt(page),
-          last_page: totalPages,
+          last_page: totalpages,
           from: ((currentPage || parseInt(page)) - 1) * limit + 1,
           to: ((currentPage || parseInt(page)) - 1) * limit + transactions.length
         };

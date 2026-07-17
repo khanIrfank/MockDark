@@ -124,7 +124,7 @@ export default function TradeTransactions() {
     return data;
   }, [transaction, activeTab, searchTerm, table_name]);
 
-  const totalPages = Math.max(1, Math.ceil(processedTransactions.length / entriesPerPage));
+  const totalpages = Math.max(1, Math.ceil(processedTransactions.length / entriesPerPage));
   const currentTransactions = useMemo(
     () =>
       processedTransactions.slice(
@@ -134,7 +134,7 @@ export default function TradeTransactions() {
     [processedTransactions, currentPage, entriesPerPage]
   );
 
-  const goToNextPage = () => { if (currentPage < totalPages) setCurrentPage((p) => p + 1); };
+  const goToNextPage = () => { if (currentPage < totalpages) setCurrentPage((p) => p + 1); };
   const goToPreviousPage = () => { if (currentPage > 1) setCurrentPage((p) => p - 1); };
 
   const formatCurrency = (v) =>
@@ -360,7 +360,7 @@ export default function TradeTransactions() {
             <p className="text-[10px] font-black uppercase tracking-[3px] text-slate-400">
               Viewing{" "}
               <span className="text-white">Page {currentPage}</span>
-              <span className="text-slate-600"> / {totalPages}</span>
+              <span className="text-slate-600"> / {totalpages}</span>
             </p>
 
             <div className="flex gap-3">
@@ -376,7 +376,7 @@ export default function TradeTransactions() {
 
               <button
                 onClick={goToNextPage}
-                disabled={currentPage === totalPages}
+                disabled={currentPage === totalpages}
                 className="w-10 h-10 rounded-xl bg-black/40 border border-yellow-500/20 disabled:opacity-20 hover:border-yellow-500 hover:text-yellow-500 transition-all text-white flex items-center justify-center"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

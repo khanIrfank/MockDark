@@ -107,7 +107,7 @@ export default function TopupList() {
 
   // Pagination calculations
   const totalItems = filteredTopups.length;
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  const totalpages = Math.ceil(totalItems / itemsPerPage);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const currentData = filteredTopups.slice(startIndex, endIndex);
@@ -117,7 +117,7 @@ export default function TopupList() {
   }, [searchQuery, filterquery]);
 
   const handlePageChange = (page) => {
-    if (page >= 1 && page <= totalPages) {
+    if (page >= 1 && page <= totalpages) {
       setCurrentPage(page);
     }
   };
@@ -218,7 +218,7 @@ export default function TopupList() {
     const range = [];
     const rangeWithDots = [];
 
-    for (let i = Math.max(2, currentPage - delta); i <= Math.min(totalPages - 1, currentPage + delta); i++) {
+    for (let i = Math.max(2, currentPage - delta); i <= Math.min(totalpages - 1, currentPage + delta); i++) {
       range.push(i);
     }
 
@@ -230,10 +230,10 @@ export default function TopupList() {
 
     rangeWithDots.push(...range);
 
-    if (currentPage + delta < totalPages - 1) {
-      rangeWithDots.push("...", totalPages);
+    if (currentPage + delta < totalpages - 1) {
+      rangeWithDots.push("...", totalpages);
     } else {
-      if (totalPages > 1) rangeWithDots.push(totalPages);
+      if (totalpages > 1) rangeWithDots.push(totalpages);
     }
 
     return rangeWithDots;
@@ -485,7 +485,7 @@ export default function TopupList() {
           </div>
 
           {/* Pagination */}
-          {!loading && totalItems > 0 && totalPages > 1 && (
+          {!loading && totalItems > 0 && totalpages > 1 && (
             <div className="border-t border-white/10 px-5 py-4">
               <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div className="text-sm text-slate-400">
@@ -525,14 +525,14 @@ export default function TopupList() {
                   </div>
                   <button
                     onClick={() => handlePageChange(currentPage + 1)}
-                    disabled={currentPage === totalPages}
+                    disabled={currentPage === totalpages}
                     className="p-2 rounded-lg border border-white/10 hover:bg-white/10 disabled:opacity-50 transition-all"
                   >
                     <ChevronRight className="w-4 h-4 text-white" />
                   </button>
                   <button
-                    onClick={() => handlePageChange(totalPages)}
-                    disabled={currentPage === totalPages}
+                    onClick={() => handlePageChange(totalpages)}
+                    disabled={currentPage === totalpages}
                     className="p-2 rounded-lg border border-white/10 hover:bg-white/10 disabled:opacity-50 transition-all"
                   >
                     <ChevronsRight className="w-4 h-4 text-white" />

@@ -83,7 +83,7 @@ export default function RewardLevelTransactions() {
     return data;
   }, [transaction, searchTerm]);
 
-  const totalPages = Math.max(
+  const totalpages = Math.max(
     1,
     Math.ceil(processedTransactions.length / entriesPerPage)
   );
@@ -98,7 +98,7 @@ export default function RewardLevelTransactions() {
   );
 
   const goToNextPage = () => {
-    if (currentPage < totalPages) setCurrentPage((p) => p + 1);
+    if (currentPage < totalpages) setCurrentPage((p) => p + 1);
   };
   const goToPreviousPage = () => {
     if (currentPage > 1) setCurrentPage((p) => p - 1);
@@ -333,7 +333,7 @@ export default function RewardLevelTransactions() {
             <p className="text-[10px] font-black uppercase tracking-[3px] text-slate-600">
               Viewing{" "}
               <span className="text-white">Page {currentPage}</span>
-              <span className="text-slate-600"> / {totalPages}</span>
+              <span className="text-slate-600"> / {totalpages}</span>
             </p>
 
             <div className="flex gap-3">
@@ -349,7 +349,7 @@ export default function RewardLevelTransactions() {
 
               <button
                 onClick={goToNextPage}
-                disabled={currentPage === totalPages}
+                disabled={currentPage === totalpages}
                 className="w-10 h-10 rounded-xl bg-[#0D1520] border border-[#1A2E45] disabled:opacity-20 hover:border-[#4DD9C0] hover:text-[#4DD9C0] transition-all text-white flex items-center justify-center"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

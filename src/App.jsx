@@ -8,14 +8,14 @@ import NotificationForm from "./pages/admin/NotificationForm";
 import NotificationsTable from "./pages/admin/NotificationTable";
 // import Home from "./pages/public/Home";
 import PublicLayout from './Layouts/Public/PublicLayout'
-import Home from './Pages/Public/Home'
-import AboutPage from './Pages/Public/AboutPage'
-import EcosystemPage from './Pages/Public/EcosystemPage'
-import AdvantagesPage from './Pages/Public/AdvantagesPage'
-import MarketsPage from './Pages/Public/MarketsPage'
-import AcademyPage from './Pages/Public/AcademyPage'
-import NewsPage from './Pages/Public/NewsPage'
-import ContactPage from './Pages/Public/ContactPage'
+import Home from './pages/Public/Home'
+import AboutPage from './pages/Public/AboutPage'
+import EcosystemPage from './pages/Public/EcosystemPage'
+import AdvantagesPage from './pages/Public/AdvantagesPage'
+import MarketsPage from './pages/Public/MarketsPage'
+import AcademyPage from './pages/Public/AcademyPage'
+import NewsPage from './pages/Public/NewsPage'
+import ContactPage from './pages/Public/ContactPage'
 import TransactionDashboard from "./pages/admin/Achievers";
 import InvestmentDashboard from "./pages/admin/Investments";
 import ActivityLogs from "./pages/admin/ActivityLogs";

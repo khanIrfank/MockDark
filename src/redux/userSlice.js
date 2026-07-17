@@ -165,7 +165,7 @@ export const defaulterNotification = createAsyncThunk(
 // -------- Initial State --------
 const initialState = {
   users: null,
-  totalPages: null,
+  totalpages: null,
   userrewardnotification: null,
   allnonusers: null,
   allrewards: null,

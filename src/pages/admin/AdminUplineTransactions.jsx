@@ -58,7 +58,7 @@ export default function AdminUplineTransactions() {
     [allUplineTransactions]
   );
 
-  const uplineTotalPages = Math.max(
+  const uplineTotalpages = Math.max(
     1,
     Math.ceil(filteredTransactions.length / entriesPerPage)
   );
@@ -70,7 +70,7 @@ export default function AdminUplineTransactions() {
 
   const handlePageChange = (direction) => {
     if (direction === 'prev') setUplinePage((p) => Math.max(1, p - 1));
-    if (direction === 'next') setUplinePage((p) => Math.min(uplineTotalPages, p + 1));
+    if (direction === 'next') setUplinePage((p) => Math.min(uplineTotalpages, p + 1));
   };
 
   const handleClearFilters = () => {
@@ -293,7 +293,7 @@ export default function AdminUplineTransactions() {
           {/* Pagination */}
           {!uplineLoading && filteredTransactions.length > 0 && (
             <div className="px-5 pb-4">
-              <AdminPagination currentPage={uplinePage} totalPages={uplineTotalPages} onPageChange={handlePageChange} />
+              <AdminPagination currentPage={uplinePage} totalpages={uplineTotalpages} onPageChange={handlePageChange} />
             </div>
           )}
         </div>
@@ -394,7 +394,7 @@ export default function AdminUplineTransactions() {
 //     [allUplineTransactions]
 //   );
 
-//   const uplineTotalPages = Math.max(
+//   const uplineTotalpages = Math.max(
 //     1,
 //     Math.ceil(filteredTransactions.length / entriesPerPage)
 //   );
@@ -592,7 +592,7 @@ export default function AdminUplineTransactions() {
 //           >
 //             <p className="text-[10px] font-black uppercase tracking-[3px] text-slate-600">
 //               Viewing <span className="text-white">Page {uplinePage}</span>
-//               <span className="text-slate-600"> / {uplineTotalPages}</span>
+//               <span className="text-slate-600"> / {uplineTotalpages}</span>
 //               <span className="text-slate-600 ml-2">({filteredTransactions.length} records)</span>
 //             </p>
 //             <div className="flex gap-3">
@@ -606,8 +606,8 @@ export default function AdminUplineTransactions() {
 //                 </svg>
 //               </button>
 //               <button
-//                 onClick={() => setUplinePage((p) => Math.min(uplineTotalPages, p + 1))}
-//                 disabled={uplinePage === uplineTotalPages}
+//                 onClick={() => setUplinePage((p) => Math.min(uplineTotalpages, p + 1))}
+//                 disabled={uplinePage === uplineTotalpages}
 //                 className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 disabled:opacity-20 hover:border-amber-500 hover:text-amber-500 transition-all text-white flex items-center justify-center"
 //               >
 //                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

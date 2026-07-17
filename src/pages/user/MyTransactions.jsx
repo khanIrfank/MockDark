@@ -76,7 +76,7 @@ const MyTransactions = ({ transaction_type }) => {
   const { source } = useParams();
   
   const {
-    userTransactions, totalPages, currentPage, loading,
+    userTransactions, totalpages, currentPage, loading,
     error, success, message,
   } = useSelector((state) => state.transaction);
 
@@ -250,7 +250,7 @@ const MyTransactions = ({ transaction_type }) => {
         {/* RESPONSIVE PAGINATION */}
         <motion.div variants={itemVariants} className="flex flex-col sm:flex-row justify-between items-center bg-slate-900/60 p-5 rounded-[2rem] border border-white/5 gap-6 shadow-2xl">
           <div className="text-[10px] font-black text-slate-600 uppercase tracking-[0.3em] pl-4">
-            Cluster {currentPage} / <span className="text-slate-400">{totalPages}</span>
+            Cluster {currentPage} / <span className="text-slate-400">{totalpages}</span>
           </div>
           
           <div className="flex gap-3 w-full sm:w-auto">
@@ -267,7 +267,7 @@ const MyTransactions = ({ transaction_type }) => {
               whileHover={{ x: 2 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => handlePageChange(currentPage + 1)} 
-              disabled={currentPage === totalPages || totalPages === 0}
+              disabled={currentPage === totalpages || totalpages === 0}
               className="flex-1 sm:flex-none px-10 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest bg-blue-600 text-white shadow-xl shadow-blue-600/20 disabled:opacity-20 transition-all"
             >
               Next
@@ -818,18 +818,18 @@ export default MyTransactions;
 //   loading,
 //   transactions,
 //   currentPage,
-//   totalPages,
+//   totalpages,
 //   limit,
 //   handlePageChange
 // }) => {
-//   if (loading || !transactions || transactions.length === 0 || totalPages <= 0) {
+//   if (loading || !transactions || transactions.length === 0 || totalpages <= 0) {
 //     return null;
 //   }
 
 //   return (
 //     <div className="flex flex-col sm:flex-row justify-between items-center mt-6 gap-4">
 //       <div className="text-slate-400">
-//         Showing {(currentPage - 1) * limit + 1} to {Math.min(currentPage * limit, (currentPage - 1) * limit + transactions.length)} of {totalPages * limit} entries
+//         Showing {(currentPage - 1) * limit + 1} to {Math.min(currentPage * limit, (currentPage - 1) * limit + transactions.length)} of {totalpages * limit} entries
 //       </div>
 
 //       <div className="flex items-center gap-2">
@@ -848,18 +848,18 @@ export default MyTransactions;
 //         </button>
 
 //         <div className="flex items-center gap-1">
-//           {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+//           {Array.from({ length: Math.min(5, totalpages) }, (_, i) => {
 //             // Create page number logic
 //             let pageNumber;
-//             if (totalPages <= 5) {
+//             if (totalpages <= 5) {
 //               // Show all pages if 5 or fewer
 //               pageNumber = i + 1;
 //             } else if (currentPage <= 3) {
 //               // Near start
 //               pageNumber = i + 1;
-//             } else if (currentPage >= totalPages - 2) {
+//             } else if (currentPage >= totalpages - 2) {
 //               // Near end
-//               pageNumber = totalPages - 4 + i;
+//               pageNumber = totalpages - 4 + i;
 //             } else {
 //               // Middle - show current page and 2 pages on each side
 //               pageNumber = currentPage - 2 + i;
@@ -879,14 +879,14 @@ export default MyTransactions;
 //             );
 //           })}
 
-//           {totalPages > 5 && currentPage < totalPages - 2 && (
+//           {totalpages > 5 && currentPage < totalpages - 2 && (
 //             <>
 //               <span className="text-slate-500 px-1">...</span>
 //               <button
-//                 onClick={() => handlePageChange(totalPages)}
+//                 onClick={() => handlePageChange(totalpages)}
 //                 className="w-8 h-8 flex items-center justify-center rounded-md bg-slate-700/50  hover:bg-slate-700/80"
 //               >
-//                 {totalPages}
+//                 {totalpages}
 //               </button>
 //             </>
 //           )}
@@ -894,8 +894,8 @@ export default MyTransactions;
 
 //         <button
 //           onClick={() => handlePageChange(currentPage + 1)}
-//           disabled={currentPage === totalPages}
-//           className={`px-4 py-2 rounded-lg flex items-center gap-1 transition-all ${currentPage === totalPages
+//           disabled={currentPage === totalpages}
+//           className={`px-4 py-2 rounded-lg flex items-center gap-1 transition-all ${currentPage === totalpages
 //             ? "bg-slate-700/50 text-slate-500 cursor-not-allowed"
 //             : "bg-blue-600 text-white hover:bg-blue-700"
 //             }`}
@@ -918,7 +918,7 @@ export default MyTransactions;
 //   const { source } = useParams();
 //   const {
 //     userTransactions,
-//     totalPages,
+//     totalpages,
 //     currentPage,
 //     loading,
 //     error,
@@ -1069,7 +1069,7 @@ export default MyTransactions;
 //         loading={loading}
 //         transactions={userTransactions}
 //         currentPage={currentPage}
-//         totalPages={totalPages}
+//         totalpages={totalpages}
 //         limit={filters.limit}
 //         handlePageChange={handlePageChange}
 //       />

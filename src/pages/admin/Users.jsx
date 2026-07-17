@@ -22,7 +22,7 @@ import AdminCashHandle from "../../components/admin/AdminCashHandle";
 const usePagination = (data, itemsPerPage = 30) => {
   const [currentPage, setCurrentPage] = useState(1);
 
-  const totalPages = React.useMemo(() => {
+  const totalpages = React.useMemo(() => {
     return Math.ceil(data.length / itemsPerPage);
   }, [data.length, itemsPerPage]);
 
@@ -32,10 +32,10 @@ const usePagination = (data, itemsPerPage = 30) => {
   }, [data, currentPage, itemsPerPage]);
 
   const handlePagination = React.useCallback((page) => {
-    if (page >= 1 && page <= totalPages && page !== currentPage) {
+    if (page >= 1 && page <= totalpages && page !== currentPage) {
       setCurrentPage(page);
     }
-  }, [totalPages, currentPage]);
+  }, [totalpages, currentPage]);
 
   const resetPage = React.useCallback(() => {
     setCurrentPage(1);
@@ -43,7 +43,7 @@ const usePagination = (data, itemsPerPage = 30) => {
 
   return {
     currentPage,
-    totalPages,
+    totalpages,
     paginatedData,
     handlePagination,
     resetPage,
@@ -51,17 +51,17 @@ const usePagination = (data, itemsPerPage = 30) => {
 };
 
 // Enhanced Pagination component with better button design
-const Pagination = ({ currentPage, totalPages, onPageChange }) => {
-  if (totalPages <= 1) return null;
+const Pagination = ({ currentPage, totalpages, onPageChange }) => {
+  if (totalpages <= 1) return null;
 
-  const getVisiblePages = () => {
+  const getVisiblepages = () => {
     const maxVisible = 7; // Maximum number of page buttons to show
     let startPage, endPage;
 
-    if (totalPages <= maxVisible) {
+    if (totalpages <= maxVisible) {
       // Show all pages if total pages is less than maxVisible
       startPage = 1;
-      endPage = totalPages;
+      endPage = totalpages;
     } else {
       // Calculate start and end pages
       const halfVisible = Math.floor(maxVisible / 2);
@@ -69,9 +69,9 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
       if (currentPage <= halfVisible) {
         startPage = 1;
         endPage = maxVisible;
-      } else if (currentPage + halfVisible >= totalPages) {
-        startPage = totalPages - maxVisible + 1;
-        endPage = totalPages;
+      } else if (currentPage + halfVisible >= totalpages) {
+        startPage = totalpages - maxVisible + 1;
+        endPage = totalpages;
       } else {
         startPage = currentPage - halfVisible;
         endPage = currentPage + halfVisible;
@@ -85,7 +85,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
     return pages;
   };
 
-  const visiblePages = getVisiblePages();
+  const visiblepages = getVisiblepages();
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1 mt-6">
@@ -102,7 +102,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
       </button>
 
       {/* First page + ellipsis if needed */}
-      {visiblePages[0] > 1 && (
+      {visiblepages[0] > 1 && (
         <>
           <button
             onClick={() => onPageChange(1)}
@@ -110,14 +110,14 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
           >
             1
           </button>
-          {visiblePages[0] > 2 && (
+          {visiblepages[0] > 2 && (
             <span className="px-2 py-2 text-slate-500">...</span>
           )}
         </>
       )}
 
       {/* Page Numbers */}
-      {visiblePages.map((page) => (
+      {visiblepages.map((page) => (
         <button
           key={page}
           onClick={() => onPageChange(page)}
@@ -133,16 +133,16 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
       ))}
 
       {/* Last page + ellipsis if needed */}
-      {visiblePages[visiblePages.length - 1] < totalPages && (
+      {visiblepages[visiblepages.length - 1] < totalpages && (
         <>
-          {visiblePages[visiblePages.length - 1] < totalPages - 1 && (
+          {visiblepages[visiblepages.length - 1] < totalpages - 1 && (
             <span className="px-2 py-2 text-slate-500">...</span>
           )}
           <button
-            onClick={() => onPageChange(totalPages)}
+            onClick={() => onPageChange(totalpages)}
             className="px-3 py-2 text-sm font-medium text-slate-300 bg-[#111]/50 border border-white/10 rounded-lg hover:bg-[#F5C518]/20 hover:text-[#F5C518] hover:border-[#F5C518]/30 transition-all duration-200"
           >
-            {totalPages}
+            {totalpages}
           </button>
         </>
       )}
@@ -150,7 +150,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
       {/* Next Button */}
       <button
         onClick={() => onPageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
+        disabled={currentPage === totalpages}
         className="px-3 py-2 text-sm font-medium text-slate-300 bg-[#111]/50 border border-white/10 rounded-lg hover:bg-white/10 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center gap-1"
       >
         <span className="hidden sm:inline">Next</span>
@@ -187,7 +187,7 @@ const Users = () => {
   const filteredUsers = useUserFiltering(users, searchQuery, action);
   const {
     currentPage,
-    totalPages,
+    totalpages,
     paginatedData: paginatedUsers,
     handlePagination,
     resetPage,
@@ -310,7 +310,7 @@ const Users = () => {
 
         <Pagination
           currentPage={currentPage}
-          totalPages={totalPages}
+          totalpages={totalpages}
           onPageChange={handlePagination}
         />
       </div>

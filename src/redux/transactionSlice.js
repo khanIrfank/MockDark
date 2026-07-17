@@ -193,7 +193,7 @@ const initialState = {
   userTransactions: [],
   summary: [],
   userDetails: null,
-  totalPages: 0,
+  totalpages: 0,
   currentPage: 1,
   loading: false,
   error: null,
@@ -223,7 +223,7 @@ const transactionSlice = createSlice({
     clearTransactions: (state) => {
       state.transactions = [];
       state.userTransactions = [];
-      state.totalPages = 0;
+      state.totalpages = 0;
       state.currentPage = 1;
     },
   },
@@ -282,7 +282,7 @@ const transactionSlice = createSlice({
       .addCase(getTransactions.fulfilled, (state, action) => {
         state.loading = false;
         state.transactions = action.payload.transactions;
-        state.totalPages = action.payload.totalPages;
+        state.totalpages = action.payload.totalpages;
         state.currentPage = action.payload.currentPage;
       })
       .addCase(getTransactions.rejected, (state, action) => {
@@ -298,7 +298,7 @@ const transactionSlice = createSlice({
       .addCase(getUserTransactions.fulfilled, (state, action) => {
         state.loading = false;
         state.userTransactions = action.payload.transactions;
-        state.totalPages = action.payload.totalPages;
+        state.totalpages = action.payload.totalpages;
         state.currentPage = action.payload.currentPage;
       })
       .addCase(getUserTransactions.rejected, (state, action) => {

@@ -89,7 +89,7 @@ export const useUserTransactions = (options = {}) => {
     transactions: transactions.data,
     totalCount: transactions.totalCount,
     currentPage: transactions.currentPage,
-    totalPages: transactions.totalPages,
+    totalpages: transactions.totalpages,
     loading: transactions.loading,
     error: transactions.error,
     filters: filters.user,
@@ -149,7 +149,7 @@ export const useAdminTransactions = (options = {}) => {
     transactions: transactions.data,
     totalCount: transactions.totalCount,
     currentPage: transactions.currentPage,
-    totalPages: transactions.totalPages,
+    totalpages: transactions.totalpages,
     loading: transactions.loading,
     error: transactions.error,
     filters: filters.admin,
@@ -482,12 +482,12 @@ export const useTransactionPagination = (isAdmin = false) => {
   const paginationInfo = useMemo(
     () => ({
       currentPage: transactions.currentPage,
-      totalPages: transactions.totalPages,
+      totalpages: transactions.totalpages,
       totalCount: transactions.totalCount,
-      hasNextPage: transactions.currentPage < transactions.totalPages,
+      hasNextPage: transactions.currentPage < transactions.totalpages,
       hasPrevPage: transactions.currentPage > 1,
       itemsPerPage:
-        Math.ceil(transactions.totalCount / transactions.totalPages) || 10,
+        Math.ceil(transactions.totalCount / transactions.totalpages) || 10,
     }),
     [transactions]
   );

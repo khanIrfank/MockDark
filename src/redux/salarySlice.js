@@ -79,7 +79,7 @@ const initialState = {
   userSalaries: {
     data: [],
     total: 0,
-    totalPages: 0,
+    totalpages: 0,
     currentPage: 1,
     loading: false,
     error: null
@@ -87,7 +87,7 @@ const initialState = {
   transactions: {
     data: [],
     total: 0,
-    totalPages: 0,
+    totalpages: 0,
     currentPage: 1,
     loading: false,
     error: null
@@ -138,7 +138,7 @@ const salarySlice = createSlice({
         state.userSalaries.loading = false;
         state.userSalaries.data = action.payload.data;
         state.userSalaries.total = action.payload.total;
-        state.userSalaries.totalPages = action.payload.total_pages;
+        state.userSalaries.totalpages = action.payload.total_pages;
         state.userSalaries.currentPage = action.payload.current_page;
       })
       .addCase(fetchUserSalaries.rejected, (state, action) => {
@@ -155,7 +155,7 @@ const salarySlice = createSlice({
         state.transactions.loading = false;
         state.transactions.data = action.payload.data;
         state.transactions.total = action.payload.total;
-        state.transactions.totalPages = action.payload.total_pages;
+        state.transactions.totalpages = action.payload.total_pages;
         state.transactions.currentPage = action.payload.current_page;
       })
       .addCase(fetchSalaryTransactions.rejected, (state, action) => {

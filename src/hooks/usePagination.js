@@ -9,13 +9,13 @@ export const usePagination = (data, itemsPerPage = 50) => {
     return data?.slice(startIndex, startIndex + itemsPerPage) || [];
   }, [data, currentPage, itemsPerPage]);
 
-  const totalPages = useMemo(() => 
+  const totalpages = useMemo(() => 
     Math.ceil((data?.length || 0) / itemsPerPage), 
     [data?.length, itemsPerPage]
   );
 
   const handlePagination = (direction) => {
-    if (direction === 'next' && currentPage < totalPages) {
+    if (direction === 'next' && currentPage < totalpages) {
       setCurrentPage(currentPage + 1);
     } else if (direction === 'prev' && currentPage > 1) {
       setCurrentPage(currentPage - 1);
@@ -26,7 +26,7 @@ export const usePagination = (data, itemsPerPage = 50) => {
 
   return {
     currentPage,
-    totalPages,
+    totalpages,
     paginatedData,
     handlePagination,
     resetPage

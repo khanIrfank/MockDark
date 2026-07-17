@@ -194,7 +194,7 @@ export default function Deposits() {
     setCurrentPage(1);
   }, [filterquery, searchQuery]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredDeposits.length / ITEMS_PER_PAGE));
+  const totalpages = Math.max(1, Math.ceil(filteredDeposits.length / ITEMS_PER_PAGE));
   
   const paginatedDeposits = useMemo(() => {
     const reversedDeposits = [...filteredDeposits].reverse();
@@ -204,7 +204,7 @@ export default function Deposits() {
 
   const handlePageChange = (direction) => {
     if (direction === 'prev') setCurrentPage((p) => Math.max(1, p - 1));
-    if (direction === 'next') setCurrentPage((p) => Math.min(totalPages, p + 1));
+    if (direction === 'next') setCurrentPage((p) => Math.min(totalpages, p + 1));
   };
 
   // Calculate statistics
@@ -496,7 +496,7 @@ export default function Deposits() {
           {/* Pagination */}
           {!loading && filteredDeposits.length > 0 && (
             <div className="px-5 pb-4 mt-4">
-              <AdminPagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
+              <AdminPagination currentPage={currentPage} totalpages={totalpages} onPageChange={handlePageChange} />
             </div>
           )}
         </div>

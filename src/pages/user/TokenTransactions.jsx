@@ -21,7 +21,7 @@ const TokenTransactions = () => {
     });
     const [pagination, setPagination] = useState({
         currentPage: 1,
-        totalPages: 1,
+        totalpages: 1,
         totalRecords: 0,
         limit: 10
     });
@@ -379,10 +379,10 @@ const TokenTransactions = () => {
                                 </div>
 
                                 {/* Pagination */}
-                                {pagination.totalPages > 1 && (
+                                {pagination.totalpages > 1 && (
                                     <div className="flex items-center justify-between mt-6 pt-4 border-t border-white/10">
                                         <div className="text-sm text-slate-400">
-                                            Page {pagination.currentPage} of {pagination.totalPages}
+                                            Page {pagination.currentPage} of {pagination.totalpages}
                                         </div>
                                         <div className="flex gap-2">
                                             <button
@@ -394,7 +394,7 @@ const TokenTransactions = () => {
                                             </button>
                                             <button
                                                 onClick={() => handlePageChange(pagination.currentPage + 1)}
-                                                disabled={pagination.currentPage === pagination.totalPages}
+                                                disabled={pagination.currentPage === pagination.totalpages}
                                                 className="px-4 py-2 bg-white/10 border border-white/10 rounded-xl text-sm font-medium text-white hover:bg-white/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
                                             >
                                                 Next

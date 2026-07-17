@@ -144,7 +144,7 @@
 //   }, [transaction, fit, searchTerm, activeTab, table_name]);
 
 //   // Calculate pagination
-//   const totalPages = Math.max(1, Math.ceil(processedTransactions.length / entriesPerPage));
+//   const totalpages = Math.max(1, Math.ceil(processedTransactions.length / entriesPerPage));
 //   const currentTransactions = useMemo(() => {
 //     return processedTransactions.slice(
 //       (currentPage - 1) * entriesPerPage, 
@@ -154,7 +154,7 @@
 
 //   // Pagination handlers
 //   const goToNextPage = () => {
-//     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+//     if (currentPage < totalpages) setCurrentPage(currentPage + 1);
 //   };
 
 //   const goToPreviousPage = () => {
@@ -393,11 +393,11 @@
 //                 </svg>
 //               </button>
 //               <span className="font-mono text-sm text-blue-400 bg-blue-500/10 px-4 py-1.5 rounded-lg border border-blue-500/20">
-//                 {currentPage} / {totalPages}
+//                 {currentPage} / {totalpages}
 //               </span>
 //               <button
 //                 onClick={goToNextPage}
-//                 disabled={currentPage === totalPages}
+//                 disabled={currentPage === totalpages}
 //                 className="p-2 rounded-xl bg-white/5 border border-white/10 hover:bg-blue-600 disabled:opacity-20 transition-all"
 //               >
 //                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -577,7 +577,7 @@
 // //   }, [transaction, fit, searchTerm, activeTab, table_name]);
 
 // //   // Calculate pagination
-// //   const totalPages = Math.max(1, Math.ceil(processedTransactions.length / entriesPerPage));
+// //   const totalpages = Math.max(1, Math.ceil(processedTransactions.length / entriesPerPage));
 // //   const currentTransactions = useMemo(() => {
 // //     return processedTransactions.slice(
 // //       (currentPage - 1) * entriesPerPage, 
@@ -587,7 +587,7 @@
 
 // //   // Pagination handlers
 // //   const goToNextPage = () => {
-// //     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+// //     if (currentPage < totalpages) setCurrentPage(currentPage + 1);
 // //   };
 
 // //   const goToPreviousPage = () => {
@@ -905,15 +905,15 @@
 // //             </button>
             
 // //             <div className="flex items-center gap-1">
-// //               {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+// //               {Array.from({ length: Math.min(5, totalpages) }, (_, i) => {
 // //                 // Show pages around current page
 // //                 let pageToShow;
-// //                 if (totalPages <= 5) {
+// //                 if (totalpages <= 5) {
 // //                   pageToShow = i + 1;
 // //                 } else if (currentPage <= 3) {
 // //                   pageToShow = i + 1;
-// //                 } else if (currentPage >= totalPages - 2) {
-// //                   pageToShow = totalPages - 4 + i;
+// //                 } else if (currentPage >= totalpages - 2) {
+// //                   pageToShow = totalpages - 4 + i;
 // //                 } else {
 // //                   pageToShow = currentPage - 2 + i;
 // //                 }
@@ -933,14 +933,14 @@
 // //                 );
 // //               })}
               
-// //               {totalPages > 5 && currentPage < totalPages - 2 && (
+// //               {totalpages > 5 && currentPage < totalpages - 2 && (
 // //                 <>
 // //                   <span className="subtext px-1">...</span>
 // //                   <button
-// //                     onClick={() => setCurrentPage(totalPages)}
+// //                     onClick={() => setCurrentPage(totalpages)}
 // //                     className="w-10 h-10 flex items-center justify-center rounded-lg bg-slate-700/50 text-black hover:bg-slate-700 transition-all"
 // //                   >
-// //                     {totalPages}
+// //                     {totalpages}
 // //                   </button>
 // //                 </>
 // //               )}
@@ -948,9 +948,9 @@
             
 // //             <button
 // //               onClick={goToNextPage}
-// //               disabled={currentPage === totalPages}
+// //               disabled={currentPage === totalpages}
 // //               className={`px-4 py-2 rounded-lg flex items-center gap-1 transition-all ${
-// //                 currentPage === totalPages 
+// //                 currentPage === totalpages 
 // //                   ? "bg-slate-700/50 text-slate-500 cursor-not-allowed" 
 // //                   : "bg-blue-600  hover:bg-blue-700"
 // //               }`}
@@ -1117,13 +1117,13 @@ export default function UserIncomeTransaction() {
   }, [transaction, fit, activeTab, searchTerm, table_name]);
 
   // ── Pagination ──────────────────────────────────────────────────────────────
-  const totalPages = Math.max(1, Math.ceil(processedTransactions.length / entriesPerPage));
+  const totalpages = Math.max(1, Math.ceil(processedTransactions.length / entriesPerPage));
   const currentTransactions = useMemo(
     () => processedTransactions.slice((currentPage - 1) * entriesPerPage, currentPage * entriesPerPage),
     [processedTransactions, currentPage, entriesPerPage]
   );
 
-  const goToNextPage = () => { if (currentPage < totalPages) setCurrentPage((p) => p + 1); };
+  const goToNextPage = () => { if (currentPage < totalpages) setCurrentPage((p) => p + 1); };
   const goToPreviousPage = () => { if (currentPage > 1) setCurrentPage((p) => p - 1); };
 
   // ── Formatters ──────────────────────────────────────────────────────────────
@@ -1402,12 +1402,12 @@ const formatCurrency = (v) =>
               </button>
 
               <span className="font-['Orbitron',sans-serif] text-sm text-yellow-500 bg-yellow-500/10 px-4 py-1.5 rounded-lg border border-yellow-500/20 flex items-center">
-                {currentPage} / {totalPages}
+                {currentPage} / {totalpages}
               </span>
 
               <button
                 onClick={goToNextPage}
-                disabled={currentPage === totalPages}
+                disabled={currentPage === totalpages}
                 className="w-10 h-10 rounded-xl bg-black/40 border border-yellow-500/20 disabled:opacity-20 hover:border-yellow-500 hover:text-yellow-500 transition-all text-white flex items-center justify-center"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

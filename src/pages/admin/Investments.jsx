@@ -58,7 +58,7 @@
 //   };
 
 //   const handlePageChange = (newPage) => {
-//     if (newPage >= 1 && newPage <= pagination.totalPages) {
+//     if (newPage >= 1 && newPage <= pagination.totalpages) {
 //       setCurrentPage(newPage);
 //     }
 //   };
@@ -336,7 +336,7 @@
 //           </div>
 
 //           {/* Pagination */}
-//           {pagination && pagination.totalPages > 1 && (
+//           {pagination && pagination.totalpages > 1 && (
 //             <div className="px-6 py-4 border-t border-slate-200 flex items-center justify-between">
 //               <div className="text-sm text-slate-600">
 //                 Showing {((currentPage - 1) * limit) + 1} to {Math.min(currentPage * limit, pagination.total)} of {pagination.total} results
@@ -351,11 +351,11 @@
 //                 </button>
                 
 //                 <div className="flex items-center gap-1">
-//                   {[...Array(pagination.totalPages)].map((_, i) => {
+//                   {[...Array(pagination.totalpages)].map((_, i) => {
 //                     const page = i + 1;
 //                     if (
 //                       page === 1 ||
-//                       page === pagination.totalPages ||
+//                       page === pagination.totalpages ||
 //                       (page >= currentPage - 1 && page <= currentPage + 1)
 //                     ) {
 //                       return (
@@ -380,7 +380,7 @@
 
 //                 <button
 //                   onClick={() => handlePageChange(currentPage + 1)}
-//                   disabled={currentPage === pagination.totalPages}
+//                   disabled={currentPage === pagination.totalpages}
 //                   className="p-2 rounded-lg border border-slate-300 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
 //                 >
 //                   <ChevronRight className="w-5 h-5" />
@@ -591,7 +591,7 @@ export default function InvestmentDashboard() {
   };
 
   const handlePageChange = (newPage) => {
-    if (newPage >= 1 && newPage <= pagination.totalPages) {
+    if (newPage >= 1 && newPage <= pagination.totalpages) {
       setCurrentPage(newPage);
     }
   };
@@ -882,7 +882,7 @@ export default function InvestmentDashboard() {
           </div>
 
           {/* Pagination */}
-          {pagination && pagination.totalPages > 1 && (
+          {pagination && pagination.totalpages > 1 && (
             <div className="px-5 py-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="text-sm text-slate-400">
                 Showing {((currentPage - 1) * limit) + 1} to {Math.min(currentPage * limit, pagination.total)} of {pagination.total} results
@@ -897,11 +897,11 @@ export default function InvestmentDashboard() {
                 </button>
                 
                 <div className="flex items-center gap-1">
-                  {[...Array(pagination.totalPages)].map((_, i) => {
+                  {[...Array(pagination.totalpages)].map((_, i) => {
                     const page = i + 1;
                     if (
                       page === 1 ||
-                      page === pagination.totalPages ||
+                      page === pagination.totalpages ||
                       (page >= currentPage - 1 && page <= currentPage + 1)
                     ) {
                       return (
@@ -926,7 +926,7 @@ export default function InvestmentDashboard() {
 
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === pagination.totalPages}
+                  disabled={currentPage === pagination.totalpages}
                   className="p-2 rounded-lg border border-white/10 hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                 >
                   <ChevronRight className="w-4 h-4 text-white" />

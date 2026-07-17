@@ -56,7 +56,7 @@ export default function Income() {
     );
     setSearchQuery(e.target.value);
   };
-  const totalPages = Math.ceil(
+  const totalpages = Math.ceil(
     (searchQuery ? allUser : users)?.length / itemsPerPage
   );
   const currentUsers = (searchQuery ? allUser : users)?.slice(
@@ -65,7 +65,7 @@ export default function Income() {
   );
 
   const handlePagination = (direction) => {
-    if (direction === "next" && currentPage < totalPages) {
+    if (direction === "next" && currentPage < totalpages) {
       setCurrentPage(currentPage + 1);
     } else if (direction === "prev" && currentPage > 1) {
       setCurrentPage(currentPage - 1);
@@ -220,11 +220,11 @@ export default function Income() {
             Previous
           </button>
           <div className="text-lg ">
-            Page {currentPage} of {totalPages}
+            Page {currentPage} of {totalpages}
           </div>
           <button
             onClick={() => handlePagination("next")}
-            disabled={currentPage === totalPages}
+            disabled={currentPage === totalpages}
             className="px-4 py-2 text-lg text-white bg-[#D4AF37] rounded"
           >
             Next

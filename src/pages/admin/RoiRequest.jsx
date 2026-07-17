@@ -97,7 +97,7 @@ export default function RoiRequest() {
     setCurrentPage(1);
   }, [filterquery, searchQuery]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredWithdrawals.length / ITEMS_PER_PAGE));
+  const totalpages = Math.max(1, Math.ceil(filteredWithdrawals.length / ITEMS_PER_PAGE));
   const paginatedWithdrawals = useMemo(() => {
     const start = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredWithdrawals.slice(start, start + ITEMS_PER_PAGE);
@@ -105,7 +105,7 @@ export default function RoiRequest() {
 
   const handlePageChange = (direction) => {
     if (direction === 'prev') setCurrentPage((p) => Math.max(1, p - 1));
-    if (direction === 'next') setCurrentPage((p) => Math.min(totalPages, p + 1));
+    if (direction === 'next') setCurrentPage((p) => Math.min(totalpages, p + 1));
   };
 
   const formatDateTime = (isoString) => {
@@ -562,7 +562,7 @@ export default function RoiRequest() {
           {/* Pagination */}
           {!loading && filteredWithdrawals.length > 0 && (
             <div className="px-5 pb-4">
-              <AdminPagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
+              <AdminPagination currentPage={currentPage} totalpages={totalpages} onPageChange={handlePageChange} />
             </div>
           )}
         </div>

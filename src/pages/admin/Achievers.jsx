@@ -4,7 +4,7 @@
 // const TransactionDashboard = () => {
 //   const [transactions, setTransactions] = useState([]);
 //   const [currentPage, setCurrentPage] = useState(1);
-//   const [totalPages, setTotalPages] = useState(1);
+//   const [totalpages, setTotalpages] = useState(1);
 //   const [loading, setLoading] = useState(true);
 //   const [error, setError] = useState(null);
 //   const [transactionType, setTransactionType] = useState('IB_Commission');
@@ -27,7 +27,7 @@
 //       const data = res.data;
 
 //       setTransactions(data.transactions || []);
-//       setTotalPages(data.totalPages || 1);
+//       setTotalpages(data.totalpages || 1);
 //       setCurrentPage(data.currentPage || page);
 //     } catch (err) {
 //       setError(`Failed to fetch transactions: ${err.message}`);
@@ -44,7 +44,7 @@
 //   }, []);
 
 //   const handlePageChange = (page) => {
-//     if (page >= 1 && page <= totalPages) {
+//     if (page >= 1 && page <= totalpages) {
 //       fetchTransactions(page);
 //     }
 //   };
@@ -284,7 +284,7 @@
 //             <div className="flex items-center justify-between">
 //               <div className="text-sm text-gray-700">
 //                 Showing page <span className="font-medium">{currentPage}</span> of{' '}
-//                 <span className="font-medium">{totalPages}</span>
+//                 <span className="font-medium">{totalpages}</span>
 //               </div>
 
 //               <nav className="flex items-center space-x-2">
@@ -299,7 +299,7 @@
 //                   <ChevronLeft className="w-5 h-5" />
 //                 </button>
 
-//                 {[...Array(totalPages)].map((_, index) => {
+//                 {[...Array(totalpages)].map((_, index) => {
 //                   const page = index + 1;
 //                   return (
 //                     <button
@@ -317,8 +317,8 @@
 
 //                 <button
 //                   onClick={() => handlePageChange(currentPage + 1)}
-//                   disabled={currentPage === totalPages}
-//                   className={`p-2 rounded-lg border ${currentPage === totalPages
+//                   disabled={currentPage === totalpages}
+//                   className={`p-2 rounded-lg border ${currentPage === totalpages
 //                       ? 'text-gray-300 border-gray-200 cursor-not-allowed'
 //                       : 'text-gray-600 border-gray-300 hover:bg-gray-50'
 //                     }`}
@@ -367,7 +367,7 @@ import api from '../../api/axiosInstance';
 const TransactionDashboard = () => {
   const [transactions, setTransactions] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [totalpages, setTotalpages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [transactionType, setTransactionType] = useState('IB_Commission');
@@ -392,7 +392,7 @@ const TransactionDashboard = () => {
       const data = res.data;
 
       setTransactions(data.transactions || []);
-      setTotalPages(data.totalPages || 1);
+      setTotalpages(data.totalpages || 1);
       setCurrentPage(data.currentPage || page);
     } catch (err) {
       setError(`Failed to fetch transactions: ${err.message}`);
@@ -415,7 +415,7 @@ const TransactionDashboard = () => {
   }, []);
 
   const handlePageChange = (page) => {
-    if (page >= 1 && page <= totalPages) {
+    if (page >= 1 && page <= totalpages) {
       fetchTransactions(page);
     }
   };
@@ -730,11 +730,11 @@ const TransactionDashboard = () => {
           </div>
 
           {/* Pagination */}
-          {totalPages > 1 && (
+          {totalpages > 1 && (
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-5 py-4 border-t border-white/10">
               <div className="text-sm text-slate-400">
                 Showing page <span className="font-medium text-white">{currentPage}</span> of{' '}
-                <span className="font-medium text-white">{totalPages}</span>
+                <span className="font-medium text-white">{totalpages}</span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -747,19 +747,19 @@ const TransactionDashboard = () => {
                 </button>
 
                 <div className="flex items-center gap-1">
-                  {[...Array(Math.min(totalPages, 5))].map((_, index) => {
+                  {[...Array(Math.min(totalpages, 5))].map((_, index) => {
                     let page;
-                    if (totalPages <= 5) {
+                    if (totalpages <= 5) {
                       page = index + 1;
                     } else if (currentPage <= 3) {
                       page = index + 1;
-                    } else if (currentPage >= totalPages - 2) {
-                      page = totalPages - 4 + index;
+                    } else if (currentPage >= totalpages - 2) {
+                      page = totalpages - 4 + index;
                     } else {
                       page = currentPage - 2 + index;
                     }
                     
-                    if (page > 0 && page <= totalPages) {
+                    if (page > 0 && page <= totalpages) {
                       return (
                         <button
                           key={page}
@@ -780,7 +780,7 @@ const TransactionDashboard = () => {
 
                 <button
                   onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage === totalPages}
+                  disabled={currentPage === totalpages}
                   className="group p-2 rounded-lg border border-white/10 hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
                 >
                   <ChevronRight className="w-5 h-5 text-white group-hover:translate-x-1 transition-transform" />

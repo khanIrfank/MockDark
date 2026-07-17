@@ -73,7 +73,7 @@
 //     indexOfFirstItem,
 //     indexOfLastItem
 //   );
-//   const totalPages = Math.ceil(
+//   const totalpages = Math.ceil(
 //     (searchQuery ? allUser : combinedArray)?.length / itemsPerPage
 //   );
 
@@ -82,7 +82,7 @@
 //   };
 
 //   const handleNext = () => {
-//     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+//     if (currentPage < totalpages) setCurrentPage(currentPage + 1);
 //   };
 
 //   const handlePrevious = () => {
@@ -207,9 +207,9 @@
 //                   </button>
 //                   <button
 //                     onClick={handleNext}
-//                     disabled={currentPage === totalPages}
+//                     disabled={currentPage === totalpages}
 //                     className={`px-5 py-1 text-lg rounded-md ${
-//                       currentPage === totalPages
+//                       currentPage === totalpages
 //                         ? "bg-green-700 text-gray-300 cursor-not-allowed"
 //                         : "bg-[#D4AF37] text-white"
 //                     }`}
@@ -322,7 +322,7 @@ export default function Reports() {
     indexOfFirstItem,
     indexOfLastItem
   );
-  const totalPages = Math.ceil(
+  const totalpages = Math.ceil(
     (searchQuery ? allUser : combinedArray)?.length / itemsPerPage
   );
 
@@ -337,7 +337,7 @@ export default function Reports() {
   };
 
   const handleNext = () => {
-    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+    if (currentPage < totalpages) setCurrentPage(currentPage + 1);
   };
 
   const handlePrevious = () => {
@@ -578,7 +578,7 @@ export default function Reports() {
                 </div>
 
                 {/* Pagination */}
-                {totalPages > 1 && (
+                {totalpages > 1 && (
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-5 py-4 border-t border-white/10">
                     <div className="text-sm text-slate-400">
                       Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, (searchQuery ? allUser : combinedArray)?.length || 0)} of {(searchQuery ? allUser : combinedArray)?.length || 0} results
@@ -597,12 +597,12 @@ export default function Reports() {
                         <span className="px-3 py-1 text-sm font-medium bg-gradient-to-r from-[#D4AF37] to-[#F5C518] text-white rounded-lg shadow-lg shadow-[#F5C518]/25">
                           {currentPage}
                         </span>
-                        <span className="text-slate-400 text-sm">of {totalPages}</span>
+                        <span className="text-slate-400 text-sm">of {totalpages}</span>
                       </div>
 
                       <button
                         onClick={handleNext}
-                        disabled={currentPage === totalPages}
+                        disabled={currentPage === totalpages}
                         className="group px-4 py-2 text-sm font-medium text-slate-300 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center gap-2 hover:scale-105"
                       >
                         Next

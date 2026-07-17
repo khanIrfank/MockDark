@@ -65,7 +65,7 @@ export default function UplineTransactions() {
     [uplineTransactions]
   );
 
-  const uplineTotalPages = Math.max(
+  const uplineTotalpages = Math.max(
     1,
     Math.ceil((uplineTransactions?.length || 0) / entriesPerPage)
   );
@@ -278,7 +278,7 @@ export default function UplineTransactions() {
             <p className="text-[10px] font-black uppercase tracking-[3px] text-slate-600">
               Viewing{" "}
               <span className="text-white">Page {uplinePage}</span>
-              <span className="text-slate-600"> / {uplineTotalPages}</span>
+              <span className="text-slate-600"> / {uplineTotalpages}</span>
             </p>
             <div className="flex gap-3">
               <button
@@ -291,8 +291,8 @@ export default function UplineTransactions() {
                 </svg>
               </button>
               <button
-                onClick={() => setUplinePage((p) => Math.min(uplineTotalPages, p + 1))}
-                disabled={uplinePage === uplineTotalPages}
+                onClick={() => setUplinePage((p) => Math.min(uplineTotalpages, p + 1))}
+                disabled={uplinePage === uplineTotalpages}
                 className="w-10 h-10 rounded-xl bg-[#0D1520] border border-[#1A2E45] disabled:opacity-20 hover:border-[#F5C518] hover:text-[#F5C518] transition-all text-white flex items-center justify-center"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
